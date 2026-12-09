@@ -20,9 +20,16 @@ export default function HomePage() {
             <Link href="/provider/register" className="hidden md:block font-bold text-[#FF6B00] hover:text-orange-600 transition">
               Become a Provider
             </Link>
-            <Link href="/login" className="rounded-full bg-[#2457FF] px-6 py-2.5 font-semibold text-white hover:bg-blue-700 transition">
-              Log In
-            </Link>
+            
+            {/* BUTO NSHYA YA SETTINGS NA LOGIN */}
+            <div className="flex items-center gap-2">
+              <Link href="/settings" className="hidden sm:block rounded-full border border-gray-200 px-5 py-2 font-semibold text-[#101B3F] hover:border-[#2457FF] hover:text-[#2457FF] transition">
+                Settings
+              </Link>
+              <Link href="/login" className="rounded-full bg-[#2457FF] px-6 py-2 font-semibold text-white hover:bg-blue-700 transition">
+                Log In
+              </Link>
+            </div>
           </div>
         </div>
       </header>
@@ -68,7 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TRUST / STATS SECTION (Kwerekana ko HAFI yizewe) */}
+      {/* TRUST / STATS SECTION */}
       <section className="border-b border-gray-100 bg-white py-10">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -124,7 +131,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS (Icyizere cy'abakiriya) */}
+      {/* TESTIMONIALS */}
       <section className="py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center mb-12">
@@ -215,7 +222,7 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* FLOATING WHATSAPP BUTTON (Ubufasha bwihuse) */}
+      {/* FLOATING WHATSAPP BUTTON */}
       <a 
         href="https://wa.me/250788000000" 
         target="_blank" 
