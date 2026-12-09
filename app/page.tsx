@@ -1,4 +1,4 @@
-import Link from 'next/link';
+export const instant = false;import Link from 'next/link';
 import { supabaseServer } from '@/lib/supabase-server';
 
 export default async function HomePage() {
