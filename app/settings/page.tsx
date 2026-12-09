@@ -5,170 +5,149 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-export default function SettingsPage() {
+export default function AdminOverview() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
-  
-  // States zo kubika amakuru
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  
-  // States zo kwerekana ubutumwa
-  const [message, setMessage] = useState({ type: '', text: '' });
-  const [saving, setSaving] = useState(false);
+  const [stats, setStats] = useState({ providers: 0, pendingProviders: 0, listings: 0, pendingListings: 0 });
+  const [pendingProvidersList, setPendingProvidersList] = useState<any[]>([]);
+  const [pendingListingsList, setPendingListingsList] = useState<any[]>([]);
+  const [saving, setSaving] = useState<string | null>(null);
+  const [message, setMessage] = useState('');
 
-  useEffect(() => {
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        router.replace('/login');
-        return;
-      }
-      setUser(user);
+  async function loadData() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) { router.replace('/login'); return; }
 
-      // Dushake amakuru ye muri 'profiles'
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('full_name, phone')
-        .eq('id', user.id)
-        .maybeSingle();
+    const { data: role } = await supabase.rpc('current_admin_role');
+    if (!role) { router.replace('/'); return; }
 
-      if (profile) {
-        setFullName(profile.full_name || '');
-        setPhone(profile.phone || '');
-      }
-      setLoading(false);
-    })();
-  }, [router]);
+    // Fetch all providers
+    const { data: providers } = await supabase.from('providers').select('*').order('created_at', { ascending: false });
+    // Fetch all listings
+    const { data: listings } = await supabase.from('listings').select('*, listing_images(url, is_cover)').order('created_at', { ascending: false });
 
-  async function updateProfile(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setMessage({ type: '', text: '' });
+    setStats({
+      providers: providers?.length || 0,
+      pendingProviders: providers?.filter(p => p.verification_status === 'pending' || p.verification_status === 'under_review').length || 0,
+      listings: listings?.length || 0,
+      pendingListings: listings?.filter(l => l.status === 'pending' || l.status === 'under_review').length || 0,
+    });
 
-    const { error } = await supabase
-      .from('profiles')
-      .update({ full_name: fullName, phone: phone })
-      .eq('id', user.id);
-
-    if (error) {
-      setMessage({ type: 'error', text: error.message });
-    } else {
-      setMessage({ type: 'success', text: 'Umwirondoro wawe wahinduwe neza!' });
-    }
-    setSaving(false);
+    setPendingProvidersList(providers?.filter(p => p.verification_status === 'pending' || p.verification_status === 'under_review') || []);
+    setPendingListingsList(listings?.filter(l => l.status === 'pending' || l.status === 'under_review') || []);
+    
+    setLoading(false);
   }
 
-  async function updatePassword(e: React.FormEvent) {
-    e.preventDefault();
-    if (newPassword.length < 6) {
-      setMessage({ type: 'error', text: 'Ijambo ry\'ibanga rigomba kuba nibura inyuguti 6.' });
-      return;
-    }
-    setSaving(true);
-    setMessage({ type: '', text: '' });
+  useEffect(() => { loadData(); }, []);
 
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-
-    if (error) {
-      setMessage({ type: 'error', text: error.message });
-    } else {
-      setMessage({ type: 'success', text: 'Ijambo ry\'ibanga ryahinduwe neza!' });
-      setNewPassword('');
-    }
-    setSaving(false);
+  async function updateProviderStatus(id: string, status: string) {
+    setSaving(id); setMessage('');
+    const { error } = await supabase.from('providers').update({ verification_status: status, updated_at: new Date().toISOString() }).eq('id', id);
+    if (error) setMessage(error.message);
+    else { setMessage('Provider status updated successfully!'); await loadData(); }
+    setSaving(null);
   }
 
-  async function handleLogout() {
-    await supabase.auth.signOut();
-    router.push('/');
+  async function updateListingStatus(id: string, status: string) {
+    setSaving(id); setMessage('');
+    const { error } = await supabase.from('listings').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
+    if (error) setMessage(error.message);
+    else { setMessage('Listing status updated successfully!'); await loadData(); }
+    setSaving(null);
   }
 
-  if (loading) {
-    return <main className="flex min-h-screen items-center justify-center bg-[#F3F6FF]"><p className="font-semibold text-[#101B3F]">Loading Settings...</p></main>;
-  }
+  if (loading) return <p className="font-semibold text-[#101B3F] p-10">Loading Admin Dashboard...</p>;
 
   return (
-    <main className="min-h-screen bg-[#F3F6FF] py-12 px-4">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <Link href="/" className="text-sm font-semibold text-[#2457FF] hover:underline">← Back to HAFI</Link>
-            <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Account Settings</h1>
-            <p className="mt-1 text-gray-600">Manage your profile, security, and account preferences.</p>
-          </div>
-        </div>
+    <div className="max-w-6xl mx-auto">
+      <h1 className="text-3xl font-black text-[#101B3F]">Admin Dashboard</h1>
+      <p className="mt-2 text-gray-600">Welcome back! Here are the latest requests waiting for your approval.</p>
 
-        {message.text && (
-          <div className={`mb-6 rounded-xl p-4 text-sm font-medium ${message.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-700 border border-green-200'}`}>
-            {message.text}
-          </div>
-        )}
+      {message && <div className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-700 font-semibold border border-green-200">{message}</div>}
 
-        <div className="grid gap-8 md:grid-cols-3">
-          {/* Menyu y'ibumoso */}
-          <aside className="space-y-2">
-            <div className="rounded-xl bg-white p-2 shadow-sm border border-gray-100">
-              <button className="w-full rounded-lg bg-[#2457FF] px-4 py-3 text-left font-bold text-white">Profile Details</button>
-              <button className="w-full rounded-lg px-4 py-3 text-left font-semibold text-gray-600 hover:bg-gray-50 transition">Security & Password</button>
-              <button onClick={handleLogout} className="w-full rounded-lg px-4 py-3 text-left font-bold text-red-600 hover:bg-red-50 transition mt-2">Log Out</button>
-            </div>
-          </aside>
-
-          {/* Ibiyikorwa */}
-          <div className="md:col-span-2 space-y-6">
-            
-            {/* Profile Form */}
-            <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-bold text-[#101B3F] mb-4">Profile Information</h2>
-              <form onSubmit={updateProfile} className="space-y-4">
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">Email Address</label>
-                  <input type="email" value={user?.email || ''} disabled className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-gray-500" />
-                  <p className="mt-1 text-xs text-gray-400">Email cannot be changed.</p>
-                </div>
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">Full Name</label>
-                  <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#2457FF] focus:outline-none" placeholder="Your full name" />
-                </div>
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">Phone Number</label>
-                  <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#2457FF] focus:outline-none" placeholder="+250..." />
-                </div>
-                <button type="submit" disabled={saving} className="rounded-lg bg-[#101B3F] px-6 py-3 font-bold text-white hover:bg-gray-800 disabled:opacity-50 transition">
-                  {saving ? 'Saving...' : 'Save Changes'}
-                </button>
-              </form>
-            </div>
-
-            {/* Password Form */}
-            <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-bold text-[#101B3F] mb-4">Security & Password</h2>
-              <form onSubmit={updatePassword} className="space-y-4">
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">New Password</label>
-                  <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#2457FF] focus:outline-none" placeholder="Enter a strong password (min 6 characters)" />
-                </div>
-                <button type="submit" disabled={saving || !newPassword} className="rounded-lg bg-[#FF6B00] px-6 py-3 font-bold text-white hover:bg-orange-600 disabled:opacity-50 transition">
-                  {saving ? 'Updating...' : 'Update Password'}
-                </button>
-              </form>
-            </div>
-
-            {/* Danger Zone */}
-            <div className="rounded-2xl bg-white p-6 shadow-sm border border-red-100">
-              <h2 className="text-xl font-bold text-red-600 mb-2">Account Actions</h2>
-              <p className="text-sm text-gray-500 mb-4">If you log out, you will need to sign in again to access your account.</p>
-              <button onClick={handleLogout} className="rounded-lg border-2 border-red-600 px-6 py-3 font-bold text-red-600 hover:bg-red-50 transition">
-                Log Out of HAFI
-              </button>
-            </div>
-
-          </div>
-        </div>
+      {/* STAT CARDS */}
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard title="Total Providers" value={stats.providers} />
+        <StatCard title="Pending Providers" value={stats.pendingProviders} highlight={stats.pendingProviders > 0} />
+        <StatCard title="Total Listings" value={stats.listings} />
+        <StatCard title="Pending Listings" value={stats.pendingListings} highlight={stats.pendingListings > 0} />
       </div>
-    </main>
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        
+        {/* PENDING PROVIDERS SECTION */}
+        <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-100 flex flex-col">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-bold text-[#101B3F]">New Provider Requests</h2>
+            <Link href="/admin/providers" className="text-sm font-semibold text-[#2457FF] hover:underline">View All</Link>
+          </div>
+          
+          {pendingProvidersList.length === 0 ? (
+            <div className="flex-1 flex items-center justify-center p-6 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+              <p className="text-gray-500 text-sm">No pending provider requests.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {pendingProvidersList.map((p) => (
+                <div key={p.id} className="rounded-xl border border-gray-200 p-4">
+                  <h3 className="font-bold text-[#101B3F]">{p.display_name}</h3>
+                  <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} · {p.phone}</p>
+                  <div className="mt-3 flex gap-2">
+                    <button onClick={() => updateProviderStatus(p.id, 'approved')} disabled={saving === p.id} className="rounded-lg bg-green-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-green-700 disabled:opacity-50">Approve</button>
+                    <button onClick={() => updateProviderStatus(p.id, 'rejected')} disabled={saving === p.id} className="rounded-lg bg-red-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50">Reject</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* PENDING LISTINGS SECTION */}
+        <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-100 flex flex-col">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-bold text-[#101B3F]">New Listing Requests</h2>
+            <Link href="/admin/listings" className="text-sm font-semibold text-[#2457FF] hover:underline">View All</Link>
+          </div>
+          
+          {pendingListingsList.length === 0 ? (
+            <div className="flex-1 flex items-center justify-center p-6 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+              <p className="text-gray-500 text-sm">No pending listing requests.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {pendingListingsList.map((l) => {
+                const cover = l.listing_images?.find((i: any) => i.is_cover) ?? l.listing_images?.[0];
+                return (
+                  <div key={l.id} className="rounded-xl border border-gray-200 p-4 flex gap-4">
+                    <div className="h-16 w-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                      {cover ? <img src={cover.url} alt="" className="h-full w-full object-cover" /> : null}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-[#101B3F] line-clamp-1">{l.title}</h3>
+                      <p className="text-sm text-gray-500">{l.location} · {Number(l.price).toLocaleString()} {l.currency}</p>
+                      <div className="mt-2 flex gap-2">
+                        <button onClick={() => updateListingStatus(l.id, 'approved')} disabled={saving === l.id} className="rounded-lg bg-green-600 px-3 py-1 text-xs font-bold text-white hover:bg-green-700 disabled:opacity-50">Approve</button>
+                        <button onClick={() => updateListingStatus(l.id, 'rejected')} disabled={saving === l.id} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50">Reject</button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ title, value, highlight = false }: { title: string; value: number; highlight?: boolean }) {
+  return (
+    <div className={`rounded-2xl p-6 shadow-sm border ${highlight ? 'bg-[#FFF3E8] border-orange-200' : 'bg-white border-gray-100'}`}>
+      <p className="text-sm font-medium text-gray-500">{title}</p>
+      <p className={`mt-3 text-4xl font-black ${highlight ? 'text-[#FF6B00]' : 'text-[#2457FF]'}`}>{value}</p>
+    </div>
   );
 }
