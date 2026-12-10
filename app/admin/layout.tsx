@@ -70,6 +70,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: 'Providers', href: '/admin/providers' },
     { name: 'Listings', href: '/admin/listings' },
     { name: 'Live Chats', href: '/admin/messages' },
+    { name: 'Feedback Inbox', href: '/admin/feedback' }, // IYI NSHYA YONGEWEHO
     { name: 'Reported Scammers', href: '/admin/scammers' },
     { name: 'System History', href: '/admin/audit' },
   ];
