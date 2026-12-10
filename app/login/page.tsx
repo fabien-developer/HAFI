@@ -9,7 +9,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [step, setStep] = useState<'email' | 'password'>('email'); // 'email' cyangwa 'password'
+  const [step, setStep] = useState<'email' | 'password'>('email');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [magicLinkSent, setMagicLinkSent] = useState(false);
@@ -21,7 +21,7 @@ export default function LoginPage() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/portal`, // Nyuma yo kwinjira na Google, ujya kuri portal
+        redirectTo: `${window.location.origin}/auth/callback`, // Iyi ni yo nzira ya Callback
       },
     });
     if (error) {
@@ -30,17 +30,16 @@ export default function LoginPage() {
     }
   }
 
-  // 2. Kwemeza Email (Magic Link / OTP)
+  // 2. Kwemeza Email
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
-    // Dukoresha signInWithOtp kugira ngo twohereze Magic Link kuri email
     const { error } = await supabase.auth.signInWithOtp({
       email: email,
       options: {
-        shouldCreateUser: false, // Ntukore user mushya niba atabayeho
+        shouldCreateUser: false,
       },
     });
 
@@ -48,13 +47,13 @@ export default function LoginPage() {
       setError(error.message);
       setLoading(false);
     } else {
-      setMagicLinkSent(true); // Hano turabwira umukoresha ngo ajye kureba email
-      setStep('password'); // Tujya kuri step ya kabiri
+      setMagicLinkSent(true);
+      setStep('password');
       setLoading(false);
     }
   }
 
-  // 3. Kwinjira na Password nyuma yo kwemeza
+  // 3. Kwinjira na Password
   async function handlePasswordLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -68,7 +67,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push('/portal'); // Ijya kuri portal
+    router.push('/portal');
     router.refresh();
   }
 
@@ -91,7 +90,6 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full flex items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3 font-medium text-gray-700 hover:bg-gray-50 transition disabled:opacity-50"
             >
-              {/* Logo ya Google */}
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
@@ -134,7 +132,7 @@ export default function LoginPage() {
           </form>
         )}
 
-        {/* ==== STEP 2: KWEMEZA EMAIL (MAGIC LINK) ==== */}
+        {/* ==== STEP 2: KWEMEZA EMAIL ==== */}
         {magicLinkSent && (
           <div className="rounded-xl bg-green-50 p-6 border border-green-200 text-center mb-4">
             <div className="text-4xl mb-2">📩</div>
@@ -145,7 +143,7 @@ export default function LoginPage() {
             <button
               onClick={() => {
                 setMagicLinkSent(false);
-                setStep('password'); // Nyuma yo kwemeza, ujya kuri step ya password
+                setStep('password');
               }}
               className="mt-4 text-sm font-bold text-[#2457FF] hover:underline"
             >
@@ -154,7 +152,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        {/* ==== STEP 3: KWANDIKA PASSWORD (Nyuma yo kwemeza) ==== */}
+        {/* ==== STEP 3: KWANDIKA PASSWORD ==== */}
         {step === 'password' && !magicLinkSent && (
           <form onSubmit={handlePasswordLogin} className="space-y-4">
             <div>
