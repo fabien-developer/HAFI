@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [error, setError] = useState('');
 
   const SECRET_PIN = '2026';
-  const ADMIN_EMAIL = 'irasoftfabien@gmail.com'; // Hindura niba ari iyi
+  const ADMIN_EMAIL = 'irasoftfabien@gmail.com'; // Hindura iyi niba ari iyi
 
   useEffect(() => {
     (async () => {
@@ -70,6 +70,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: 'Providers', href: '/admin/providers' },
     { name: 'Listings', href: '/admin/listings' },
     { name: 'Live Chats', href: '/admin/messages' },
+    { name: 'Reported Scammers', href: '/admin/scammers' },
+    { name: 'System History', href: '/admin/audit' },
   ];
 
   return (
