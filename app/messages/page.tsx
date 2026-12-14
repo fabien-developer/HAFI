@@ -1,6 +1,6 @@
-'use client';
+﻿'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useState, Suspense, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -11,7 +11,7 @@ function MessagesContent() {
   const listingIdParam = searchParams.get('listing');
   const providerIdParam = searchParams.get('provider');
 
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [conversations, setConversations] = useState<any[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
@@ -19,7 +19,20 @@ function MessagesContent() {
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
 
-  // 1. Kumenya umukoresha n'uko atangiza ikiganiro gishya
+  const loadConversations = useCallback(async () => {
+    const { data } = await supabase
+      .from('conversations')
+      .select('*, listings(title), providers(display_name, profile_id)')
+      .order('created_at', { ascending: false });
+
+    if (data) {
+      setConversations(data);
+      if (!activeConvId && data.length > 0 && !listingIdParam) {
+        setActiveConvId(data[0].id);
+      }
+    }
+  }, [activeConvId, listingIdParam]);
+
   useEffect(() => {
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -27,9 +40,8 @@ function MessagesContent() {
         router.replace('/login');
         return;
       }
-      setUser(user);
+      setUser(user as any);
 
-      // Niba yaje avuye kuri listing (guhamagara umucuruzi)
       if (listingIdParam && providerIdParam) {
         const { data: existing } = await supabase
           .from('conversations')
@@ -55,27 +67,11 @@ function MessagesContent() {
         }
       }
 
-      await loadConversations(user.id);
+      await loadConversations();
       setLoading(false);
     })();
-  }, [router, listingIdParam, providerIdParam]);
+  }, [router, listingIdParam, providerIdParam, loadConversations]);
 
-  // 2. Kuzana ibiganiro byose bya uyu mukoresha
-  async function loadConversations(userId: string) {
-    const { data } = await supabase
-      .from('conversations')
-      .select('*, listings(title), providers(display_name, profile_id)')
-      .order('created_at', { ascending: false });
-
-    if (data) {
-      setConversations(data);
-      if (!activeConvId && data.length > 0 && !listingIdParam) {
-        setActiveConvId(data[0].id);
-      }
-    }
-  }
-
-  // 3. Kuzana ubutumwa bwa conversation yahiswemo + Realtime
   useEffect(() => {
     if (!activeConvId) return;
 
@@ -88,7 +84,6 @@ function MessagesContent() {
       if (data) setMessages(data);
     })();
 
-    // Realtime listener ku butumwa bushyizweho
     const channel = supabase
       .channel(`chat-${activeConvId}`)
       .on(
@@ -113,7 +108,6 @@ function MessagesContent() {
     };
   }, [activeConvId]);
 
-  // 4. Kohereza ubutumwa
   async function sendMessage(e: React.FormEvent) {
     e.preventDefault();
     if (!newMessage.trim() || !activeConvId || !user) return;
@@ -124,13 +118,11 @@ function MessagesContent() {
 
     const { error } = await supabase.from('messages').insert({
       conversation_id: activeConvId,
-      sender_id: user.id,
+      sender_id: (user as any).id,
       content,
     });
 
-    if (error) {
-      alert('Error: ' + error.message);
-    }
+    if (error) alert('Error: ' + error.message);
     setSending(false);
   }
 
@@ -156,19 +148,17 @@ function MessagesContent() {
         </div>
 
         <div className="flex-1 flex rounded-2xl bg-white shadow-sm border border-gray-200 overflow-hidden">
-          
-          {/* Ibumoso: Urutonde rw'ibiganiro */}
           <aside className="w-1/3 border-r border-gray-200 bg-gray-50 overflow-y-auto flex flex-col">
             <div className="p-4 border-b border-gray-200 font-bold text-[#101B3F] bg-white">
               Conversations ({conversations.length})
             </div>
             {conversations.length === 0 ? (
               <div className="p-6 text-center text-sm text-gray-500">
-                Nta biganiro ufite. Jya ku nzu cyangwa resitora ukande "Message Provider".
+                Nta biganiro ufite. Jya ku nzu cyangwa resitora ukande Message Provider.
               </div>
             ) : (
               conversations.map((c) => {
-                const otherName = c.buyer_id === user?.id
+                const otherName = c.buyer_id === (user as any)?.id
                   ? c.providers?.display_name || 'Provider'
                   : 'Buyer';
                 return (
@@ -179,9 +169,7 @@ function MessagesContent() {
                       activeConvId === c.id ? 'bg-blue-50 border-l-4 border-l-[#2457FF]' : 'bg-white hover:bg-gray-50'
                     }`}
                   >
-                    <p className="font-bold text-sm text-[#101B3F] truncate">
-                      {otherName}
-                    </p>
+                    <p className="font-bold text-sm text-[#101B3F] truncate">{otherName}</p>
                     <p className="text-xs text-gray-500 truncate mt-1">
                       {c.listings?.title || 'General Inquiry'}
                     </p>
@@ -191,7 +179,6 @@ function MessagesContent() {
             )}
           </aside>
 
-          {/* Iburyo: Chat Window */}
           <section className="flex-1 flex flex-col bg-[#F8FAFC]">
             {!activeConv ? (
               <div className="flex-1 flex items-center justify-center text-gray-400">
@@ -203,9 +190,7 @@ function MessagesContent() {
                   <p className="font-bold text-[#101B3F]">
                     {activeConv.listings?.title || 'Conversation'}
                   </p>
-                  <p className="text-xs text-gray-500">
-                    Chat between Buyer & Provider
-                  </p>
+                  <p className="text-xs text-gray-500">Chat between Buyer & Provider</p>
                 </div>
 
                 <div className="flex-1 p-6 overflow-y-auto space-y-3">
@@ -215,7 +200,7 @@ function MessagesContent() {
                     </p>
                   )}
                   {messages.map((m) => {
-                    const isMe = m.sender_id === user?.id;
+                    const isMe = m.sender_id === (user as any)?.id;
                     return (
                       <div key={m.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                         <div
@@ -254,7 +239,6 @@ function MessagesContent() {
               </>
             )}
           </section>
-
         </div>
       </div>
     </main>
