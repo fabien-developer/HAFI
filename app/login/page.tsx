@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -20,17 +20,12 @@ export default function LoginPage() {
     setError(null);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`, // Iyi ni yo nzira ya Callback
-      },
+      options: { redirectTo: `${window.location.origin}/auth/callback` },
     });
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-    }
+    if (error) { setError(error.message); setLoading(false); }
   }
 
-  // 2. Kwemeza Email
+  // 2. Kohereza OTP (Magic Link) - Ubu turemerera ko umukoresha ashobora kwiyandikisha
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -38,9 +33,7 @@ export default function LoginPage() {
 
     const { error } = await supabase.auth.signInWithOtp({
       email: email,
-      options: {
-        shouldCreateUser: false,
-      },
+      options: { shouldCreateUser: true }, // Ibi ni byo byari bibujijwe
     });
 
     if (error) {
@@ -48,27 +41,18 @@ export default function LoginPage() {
       setLoading(false);
     } else {
       setMagicLinkSent(true);
-      setStep('password');
       setLoading(false);
     }
   }
 
-  // 3. Kwinjira na Password
-  async function handlePasswordLogin(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-      return;
+  // 3. Nyuma yo kwemeza OTP, umukoresha aba yinjiye. Nta password ikenewe.
+  async function handleContinueAfterVerify() {
+    const { data } = await supabase.auth.getUser();
+    if (data.user) {
+      router.push('/portal');
+    } else {
+      setError('Ntabwo wemejwe. Reba email yawe ukande kuri link.');
     }
-
-    router.push('/portal');
-    router.refresh();
   }
 
   return (
@@ -82,7 +66,6 @@ export default function LoginPage() {
           <p className="text-sm text-gray-500 mt-2">Log in to manage your account.</p>
         </div>
 
-        {/* ==== BUTO YA GOOGLE ==== */}
         {!magicLinkSent && (
           <>
             <button
@@ -107,8 +90,7 @@ export default function LoginPage() {
           </>
         )}
 
-        {/* ==== STEP 1: KWANDIKA EMAIL ==== */}
-        {step === 'email' && !magicLinkSent && (
+        {!magicLinkSent ? (
           <form onSubmit={handleEmailSubmit} className="space-y-4">
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">Email Address</label>
@@ -130,51 +112,20 @@ export default function LoginPage() {
               {loading ? 'Sending...' : 'Continue with Email'}
             </button>
           </form>
-        )}
-
-        {/* ==== STEP 2: KWEMEZA EMAIL ==== */}
-        {magicLinkSent && (
-          <div className="rounded-xl bg-green-50 p-6 border border-green-200 text-center mb-4">
+        ) : (
+          <div className="rounded-xl bg-green-50 p-6 border border-green-200 text-center">
             <div className="text-4xl mb-2">📩</div>
             <h3 className="text-lg font-bold text-green-800 mb-1">Check your email!</h3>
             <p className="text-sm text-green-700">
-              Twebwe twohereje ubutumwa kuri <b>{email}</b>. Kanda kuri link iri muri iyo email kugira ngo wemeze ko ari wowe.
+              Twohereje ubutumwa kuri <b>{email}</b>. Kanda kuri link iri muri iyo email kugira ngo winjire.
             </p>
             <button
-              onClick={() => {
-                setMagicLinkSent(false);
-                setStep('password');
-              }}
-              className="mt-4 text-sm font-bold text-[#2457FF] hover:underline"
+              onClick={handleContinueAfterVerify}
+              className="mt-4 w-full rounded-lg bg-[#2457FF] py-3 font-bold text-white"
             >
-              I have verified my email (Continue to password)
+              I have verified my email (Continue)
             </button>
           </div>
-        )}
-
-        {/* ==== STEP 3: KWANDIKA PASSWORD ==== */}
-        {step === 'password' && !magicLinkSent && (
-          <form onSubmit={handlePasswordLogin} className="space-y-4">
-            <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-[#2457FF] focus:outline-none"
-                placeholder="••••••••"
-              />
-            </div>
-            {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-lg bg-[#2457FF] py-3 font-bold text-white hover:bg-blue-700 disabled:opacity-50"
-            >
-              {loading ? 'Logging in...' : 'Log In'}
-            </button>
-          </form>
         )}
 
         <p className="mt-6 text-center text-sm text-gray-600">
