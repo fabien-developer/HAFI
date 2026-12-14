@@ -1,4 +1,4 @@
-export const instant = false;
+﻿export const instant = false;
 
 import Link from 'next/link';
 
@@ -12,8 +12,8 @@ export default function HomePage() {
             hafi<span className="text-[#FF6B00]">.</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 font-medium text-gray-600">
-            <Link href="/housing" className="hover:text-[#2457FF] transition">Housing</Link>
-            <Link href="/restaurants" className="hover:text-[#2457FF] transition">Restaurants</Link>
+            <Link href="/housing" prefetch className="hover:text-[#2457FF] transition">Housing</Link>
+            <Link href="/restaurants" prefetch className="hover:text-[#2457FF] transition">Restaurants</Link>
             <Link href="#about" className="hover:text-[#2457FF] transition">About Us</Link>
           </nav>
           <div className="flex items-center gap-4">
@@ -48,7 +48,7 @@ export default function HomePage() {
               Find your next home, discover amazing restaurants, and explore everyday possibilities all in one place.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/housing" className="rounded-full bg-[#2457FF] px-8 py-3 font-bold text-white hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+              <Link href="/housing" prefetch className="rounded-full bg-[#2457FF] px-8 py-3 font-bold text-white hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
                 Explore HAFI
               </Link>
               <Link href="/signup" className="rounded-full bg-white px-8 py-3 font-bold text-[#101B3F] border border-gray-200 hover:border-[#2457FF] hover:text-[#2457FF] transition">
@@ -56,7 +56,7 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-gray-500 font-medium">
-              📍 Starting in Musanze, Rwanda. Browse freely. No account required.
+              ðŸ“ Starting in Musanze, Rwanda. Browse freely. No account required.
             </p>
           </div>
           
@@ -108,7 +108,7 @@ export default function HomePage() {
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <Link href="/housing" className="group relative h-96 rounded-3xl overflow-hidden shadow-xl block">
+            <Link href="/housing" prefetch className="group relative h-96 rounded-3xl overflow-hidden shadow-xl block">
               <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Housing" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#101B3F]/90 via-[#101B3F]/30 to-transparent"></div>
               <div className="absolute bottom-8 left-8 right-8">
@@ -118,7 +118,7 @@ export default function HomePage() {
               </div>
             </Link>
 
-            <Link href="/restaurants" className="group relative h-96 rounded-3xl overflow-hidden shadow-xl block">
+            <Link href="/restaurants" prefetch className="group relative h-96 rounded-3xl overflow-hidden shadow-xl block">
               <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurants" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2457FF]/90 via-[#2457FF]/30 to-transparent"></div>
               <div className="absolute bottom-8 left-8 right-8">
@@ -141,7 +141,7 @@ export default function HomePage() {
           
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-gray-50 p-8 rounded-2xl border border-gray-100">
-              <div className="text-[#FFD43B] text-xl mb-4">★★★★★</div>
+              <div className="text-[#FFD43B] text-xl mb-4">â˜…â˜…â˜…â˜…â˜…</div>
               <p className="text-gray-700 italic">"Finding a house in Musanze used to be so hard. HAFI made it so easy. I found my apartment in just 2 days!"</p>
               <div className="mt-6 flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" className="w-10 h-10 rounded-full object-cover" />
@@ -153,7 +153,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-gray-50 p-8 rounded-2xl border border-gray-100">
-              <div className="text-[#FFD43B] text-xl mb-4">★★★★★</div>
+              <div className="text-[#FFD43B] text-xl mb-4">â˜…â˜…â˜…â˜…â˜…</div>
               <p className="text-gray-700 italic">"Listing my restaurant on HAFI brought me so many new customers. The process was very professional."</p>
               <div className="mt-6 flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" className="w-10 h-10 rounded-full object-cover" />
@@ -165,7 +165,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-gray-50 p-8 rounded-2xl border border-gray-100">
-              <div className="text-[#FFD43B] text-xl mb-4">★★★★★</div>
+              <div className="text-[#FFD43B] text-xl mb-4">â˜…â˜…â˜…â˜…â˜…</div>
               <p className="text-gray-700 italic">"I love how clean and simple the website is. You can browse without creating an account. Very convenient!"</p>
               <div className="mt-6 flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" className="w-10 h-10 rounded-full object-cover" />
@@ -214,11 +214,11 @@ export default function HomePage() {
             <p className="mt-2 text-sm text-gray-500">Your city. Your everyday. Your HAFI.</p>
           </div>
           <div className="flex gap-6 text-sm font-medium text-gray-500">
-            <Link href="/housing" className="hover:text-[#2457FF]">Housing</Link>
-            <Link href="/restaurants" className="hover:text-[#2457FF]">Restaurants</Link>
+            <Link href="/housing" prefetch className="hover:text-[#2457FF]">Housing</Link>
+            <Link href="/restaurants" prefetch className="hover:text-[#2457FF]">Restaurants</Link>
             <Link href="/provider/register" className="hover:text-[#2457FF]">Become a Provider</Link>
           </div>
-          <p className="text-sm text-gray-400">© 2026 HAFI. All rights reserved.</p>
+          <p className="text-sm text-gray-400">Â© 2026 HAFI. All rights reserved.</p>
         </div>
       </footer>
 
