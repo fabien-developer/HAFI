@@ -2,24 +2,22 @@
 import { supabaseServer } from '@/lib/supabase-server';
 import Link from 'next/link';
 
-async function getRestaurantListings() {
+async function getRestaurants() {
   'use cache';
   cacheLife('minutes');
-
   const sb = supabaseServer();
   const { data } = await sb
     .from('listings')
-    .select('id, slug, title, location, cuisine_type, listing_images(url, is_cover)')
+    .select('id, slug, title, location, cuisine_type, is_featured, listing_images(url, is_cover)')
     .eq('listing_type', 'restaurant')
     .eq('status', 'approved')
+    .order('is_featured', { ascending: false })
     .order('published_at', { ascending: false });
-
   return data ?? [];
 }
 
 export default async function RestaurantsPage() {
-  const data = await getRestaurantListings();
-
+  const data = await getRestaurants();
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
       <div className="mb-8">
@@ -27,43 +25,28 @@ export default async function RestaurantsPage() {
         <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Restaurants in Musanze</h1>
         <p className="mt-1 text-gray-600">{data.length} restaurants</p>
       </div>
-
       {data.length === 0 ? (
-        <p className="rounded-xl border-2 border-dashed p-10 text-center text-gray-500">
-          Nta resitora yagaragara ubu.
-        </p>
+        <p className="rounded-xl border-2 border-dashed p-10 text-center text-gray-500">Nta resitora yagaragara ubu.</p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((l: any, index: number) => {
-            const cover =
-              l.listing_images?.find((i: any) => i.is_cover) ?? l.listing_images?.[0];
+            const cover = l.listing_images?.find((i: any) => i.is_cover) ?? l.listing_images?.[0];
             return (
-              <Link
-                key={l.id}
-                href={`/listings/${l.slug}`}
-                className="group block overflow-hidden rounded-xl border bg-white transition hover:shadow-lg"
-              >
-                <div className="aspect-[4/3] bg-gray-100">
+              <Link key={l.id} href={`/listings/${l.slug}`} className="group block overflow-hidden rounded-xl border bg-white transition hover:shadow-lg">
+                <div className="aspect-[4/3] bg-gray-100 relative">
                   {cover ? (
-                    <img
-                      src={cover.url}
-                      alt={l.title}
-                      loading={index < 3 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
-                    />
+                    <img src={cover.url} alt={l.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover transition group-hover:scale-105" />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-gray-400">
-                      No image
-                    </div>
+                    <div className="flex h-full items-center justify-center text-sm text-gray-400">No image</div>
+                  )}
+                  {l.is_featured && (
+                    <span className="absolute left-3 top-3 rounded-full bg-yellow-400 px-2 py-1 text-xs font-bold text-[#101B3F]">⭐ Featured</span>
                   )}
                 </div>
                 <div className="p-4">
                   <p className="font-semibold text-[#101B3F] line-clamp-2">{l.title}</p>
                   <p className="mt-1 text-sm text-gray-500">📍 {l.location}</p>
-                  {l.cuisine_type && (
-                    <p className="mt-2 text-sm font-semibold text-[#2457FF]">{l.cuisine_type}</p>
-                  )}
+                  {l.cuisine_type && <p className="mt-2 text-sm font-semibold text-[#2457FF]">{l.cuisine_type}</p>}
                 </div>
               </Link>
             );

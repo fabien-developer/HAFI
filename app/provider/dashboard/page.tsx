@@ -1,5 +1,4 @@
-'use client';
-
+﻿'use client';
 import Link from 'next/link';
 
 export default function ProviderDashboard() {
@@ -15,17 +14,19 @@ export default function ProviderDashboard() {
         </header>
 
         <div className="grid md:grid-cols-3 gap-6">
-          <Link href="/provider/listings" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:border-[#2457FF] transition">
+          <Link href="/provider/listings" className="bg-white p-6 rounded-2xl shadow-sm border hover:border-[#2457FF]">
             <h2 className="text-lg font-bold text-[#101B3F] mb-2">My Listings</h2>
             <p className="text-sm text-gray-500">Create, edit, or remove your listings.</p>
           </Link>
-
-          <Link href="/provider/listings/new" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:border-[#FF6B00] transition">
+          <Link href="/provider/listings/new" className="bg-white p-6 rounded-2xl shadow-sm border hover:border-[#FF6B00]">
             <h2 className="text-lg font-bold text-[#101B3F] mb-2">Add New Listing</h2>
             <p className="text-sm text-gray-500">Post a new house or restaurant today.</p>
           </Link>
-
-          <Link href="/messages" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:border-[#2457FF] transition">
+          <Link href="/provider/bookings" className="bg-white p-6 rounded-2xl shadow-sm border hover:border-[#2457FF]">
+            <h2 className="text-lg font-bold text-[#101B3F] mb-2">Booking Requests</h2>
+            <p className="text-sm text-gray-500">Accept or reject buyer booking requests.</p>
+          </Link>
+          <Link href="/messages" className="bg-white p-6 rounded-2xl shadow-sm border hover:border-[#2457FF]">
             <h2 className="text-lg font-bold text-[#101B3F] mb-2">Messages</h2>
             <p className="text-sm text-gray-500">Reply to buyers interested in your services.</p>
           </Link>
