@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -126,7 +126,7 @@ export default function AdminOverview() {
               {pendingProvidersList.map((p) => (
                 <div key={p.id} className="rounded-xl border border-gray-200 p-4">
                   <h3 className="font-bold text-[#101B3F]">{p.display_name}</h3>
-                  <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} · {p.phone}</p>
+                  <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} Â· {p.phone}</p>
                   <div className="mt-3 flex gap-2">
                     <button onClick={() => updateProviderStatus(p.id, 'approved')} disabled={saving === p.id} className="rounded-lg bg-green-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-green-700 disabled:opacity-50">Approve</button>
                     <button onClick={() => updateProviderStatus(p.id, 'rejected')} disabled={saving === p.id} className="rounded-lg bg-red-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50">Reject</button>
@@ -153,12 +153,12 @@ export default function AdminOverview() {
                 const cover = l.listing_images?.find((i: any) => i.is_cover) ?? l.listing_images?.[0];
                 return (
                   <div key={l.id} className="rounded-xl border border-gray-200 p-4 flex gap-4">
-                    <div className="h-16 w-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                    <div className="h-16 w-16 bg-gray-100 rounded-lg overflow-hidden shrink-0">
                       {cover ? <img src={cover.url} alt="" className="h-full w-full object-cover" /> : null}
                     </div>
                     <div className="flex-1">
                       <h3 className="font-bold text-[#101B3F] line-clamp-1">{l.title}</h3>
-                      <p className="text-sm text-gray-500">{l.location} · {Number(l.price).toLocaleString()} {l.currency}</p>
+                      <p className="text-sm text-gray-500">{l.location} Â· {Number(l.price).toLocaleString()} {l.currency}</p>
                       <div className="mt-2 flex gap-2">
                         <button onClick={() => updateListingStatus(l.id, 'approved')} disabled={saving === l.id} className="rounded-lg bg-green-600 px-3 py-1 text-xs font-bold text-white hover:bg-green-700 disabled:opacity-50">Approve</button>
                         <button onClick={() => updateListingStatus(l.id, 'rejected')} disabled={saving === l.id} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50">Reject</button>
