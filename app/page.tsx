@@ -47,7 +47,7 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#F3F6FF] via-white to-[#FFF3E8]">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#F3F6FF] via-white to-[#FFF3E8]">
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-24">
           <div className="text-center">
             <p className="inline-block rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#FF6B00] shadow-sm border border-orange-100">
