@@ -1,4 +1,3 @@
-export const instant = false;
 
 import { supabaseServer } from '@/lib/supabase-server';
 import { notFound } from 'next/navigation';

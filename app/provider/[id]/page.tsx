@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ListingCard } from '@/components/listing-card';
 
-export const instant = false;
 
 export default async function ProviderStorefrontPage({
   params,

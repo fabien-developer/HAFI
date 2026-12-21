@@ -1,12 +1,9 @@
-import { cacheLife } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase-server';
 import Link from 'next/link';
 import { ListingCard } from '@/components/listing-card';
 import { SearchBar } from '@/components/search-bar';
 
 async function getRestaurants() {
-  'use cache';
-  cacheLife('minutes');
   const sb = supabaseServer();
   const { data } = await sb
     .from('listings')
