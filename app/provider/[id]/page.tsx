@@ -37,7 +37,7 @@ export default async function ProviderStorefrontPage({
       <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
 
       <div className="mt-4 rounded-2xl border bg-white p-6 flex flex-col md:flex-row gap-6 items-start">
-        <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[#2457FF] to-[#101B3F] flex items-center justify-center text-3xl font-black text-white">
+        <div className="h-20 w-20 rounded-2xl bg-linear-to-br from-[#2457FF] to-[#101B3F] flex items-center justify-center text-3xl font-black text-white">
           {provider.display_name?.charAt(0)?.toUpperCase()}
         </div>
         <div className="flex-1">
