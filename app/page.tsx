@@ -1,4 +1,4 @@
-﻿export const instant = false;
+export const instant = false;
 
 import Link from 'next/link';
 import { supabaseServer } from '@/lib/supabase-server';
@@ -6,6 +6,8 @@ import { SearchBar } from '@/components/search-bar';
 import { CategoryGrid } from '@/components/category-grid';
 import { TrustBadges } from '@/components/trust-badges';
 import { ListingCard } from '@/components/listing-card';
+import { TrendingSearches } from '@/components/trending-searches';
+import { LiveActivity } from '@/components/live-activity';
 
 export default async function HomePage() {
   const sb = supabaseServer();
@@ -21,7 +23,6 @@ export default async function HomePage() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-3xl font-black text-[#2457FF]">
@@ -30,7 +31,6 @@ export default async function HomePage() {
           <nav className="hidden md:flex items-center gap-8 font-medium text-gray-600">
             <Link href="/housing" className="hover:text-[#2457FF] transition">Housing</Link>
             <Link href="/restaurants" className="hover:text-[#2457FF] transition">Restaurants</Link>
-            <Link href="#about" className="hover:text-[#2457FF] transition">About Us</Link>
             <Link href="/contact" className="hover:text-[#2457FF] transition">Contact</Link>
           </nav>
           <div className="flex items-center gap-3">
@@ -47,7 +47,6 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* HERO - ALIBABA STYLE */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F3F6FF] via-white to-[#FFF3E8]">
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-24">
           <div className="text-center">
@@ -58,28 +57,24 @@ export default async function HomePage() {
               Find anything, <span className="text-[#2457FF]">anywhere</span> in Musanze.
             </h1>
             <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-              Housing, restaurants, and everyday possibilities — all in one trusted marketplace.
+              Housing, restaurants, and everyday possibilities � all in one trusted marketplace.
             </p>
 
-            {/* SEARCH BAR - Alibaba style */}
             <div className="mt-10 max-w-3xl mx-auto">
               <SearchBar />
             </div>
 
-            {/* Quick tags */}
-            <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs">
-              <span className="text-gray-500">Popular:</span>
-              {['Apartment', 'Room', 'Restaurant', 'Cuisine', 'Musanze'].map((tag) => (
-                <Link key={tag} href={`/search?q=${tag}`} className="rounded-full border border-gray-200 bg-white px-3 py-1 text-gray-600 hover:border-[#2457FF] hover:text-[#2457FF]">
-                  {tag}
-                </Link>
-              ))}
+            <div className="mt-5 flex justify-center">
+              <TrendingSearches />
+            </div>
+
+            <div className="mt-4 flex justify-center">
+              <LiveActivity />
             </div>
           </div>
         </div>
       </section>
 
-      {/* CATEGORIES */}
       <section className="py-12 bg-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex items-end justify-between mb-6">
@@ -87,13 +82,12 @@ export default async function HomePage() {
               <h2 className="text-2xl md:text-3xl font-black text-[#101B3F]">Browse Categories</h2>
               <p className="text-sm text-gray-500 mt-1">What are you looking for today?</p>
             </div>
-            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">See all →</Link>
+            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">See all ?</Link>
           </div>
           <CategoryGrid />
         </div>
       </section>
 
-      {/* FEATURED LISTINGS */}
       <section className="py-12 bg-[#F3F6FF]">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex items-end justify-between mb-6">
@@ -101,7 +95,7 @@ export default async function HomePage() {
               <h2 className="text-2xl md:text-3xl font-black text-[#101B3F]">Featured on HAFI</h2>
               <p className="text-sm text-gray-500 mt-1">Top verified listings, hand-picked for you.</p>
             </div>
-            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">View all →</Link>
+            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">View all ?</Link>
           </div>
 
           {listings.length === 0 ? (
@@ -119,7 +113,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TRUST BADGES */}
       <section className="py-12 bg-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center mb-8">
@@ -130,7 +123,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-16 bg-[#101B3F]" id="about">
         <div className="mx-auto max-w-4xl px-4 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-black mb-4">Are you a property or restaurant owner?</h2>
@@ -141,7 +133,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="bg-gray-50 border-t border-gray-200 py-10">
         <div className="mx-auto max-w-7xl px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
@@ -157,11 +148,10 @@ export default async function HomePage() {
             <Link href="/terms" className="hover:text-[#2457FF]">Terms</Link>
             <Link href="/contact" className="hover:text-[#2457FF]">Contact</Link>
           </div>
-          <p className="text-sm text-gray-400">© 2026 HAFI. All rights reserved.</p>
+          <p className="text-sm text-gray-400">� 2026 HAFI. All rights reserved.</p>
         </div>
       </footer>
 
-      {/* FLOATING WHATSAPP */}
       <a
         href="https://wa.me/250790806713"
         target="_blank"
