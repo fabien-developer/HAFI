@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { RegisterSW } from "@/components/register-sw";
+import { BottomTabBar } from "@/components/bottom-tab-bar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hafi-opal.vercel.app"),
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="rw">
       <body className="bg-[#F3F6FF] text-[#101B3F] antialiased">
         <RegisterSW />
+        <BottomTabBar />
         {children}
       </body>
     </html>
