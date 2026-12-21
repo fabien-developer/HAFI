@@ -10,7 +10,7 @@ export default function ContactPage() {
       <p className="mt-2 text-gray-600">Ufite ikibazo, igitekerezo, cyangwa ikirego? Twandikire.</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <a href="https://wa.me/250788000000" target="_blank" rel="noopener noreferrer" className="rounded-2xl border bg-white p-6 hover:border-[#25D366] transition">
+        <a href="https://wa.me/250790806712" target="_blank" rel="noopener noreferrer" className="rounded-2xl border bg-white p-6 hover:border-[#25D366] transition">
           <h2 className="text-lg font-bold text-[#101B3F]">💬 WhatsApp</h2>
           <p className="mt-1 text-sm text-gray-500">+250 788 000 000</p>
         </a>
