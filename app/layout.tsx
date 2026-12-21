@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { RegisterSW } from "@/components/register-sw";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hafi-opal.vercel.app"),
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     template: "%s | HAFI",
   },
   description: "Find your next home, discover amazing restaurants, and explore everyday possibilities in Musanze, Rwanda.",
+  manifest: "/manifest.json",
   keywords: ["HAFI", "Musanze", "Rwanda", "housing", "restaurants", "apartments", "rent", "real estate"],
   openGraph: {
     title: "HAFI - Your City. Your Everyday.",
@@ -31,12 +33,26 @@ export const metadata: Metadata = {
     description: "Life is easier when everything is closer. Starting in Musanze, Rwanda.",
     images: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"],
   },
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2457FF",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="rw">
-      <body className="bg-[#F3F6FF] text-[#101B3F] antialiased">{children}</body>
+      <body className="bg-[#F3F6FF] text-[#101B3F] antialiased">
+        <RegisterSW />
+        {children}
+      </body>
     </html>
   );
 }
