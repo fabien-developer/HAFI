@@ -50,7 +50,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
           <h1 className="text-2xl font-black text-center text-[#101B3F]">Admin Security</h1>
           <form onSubmit={handleUnlock} className="mt-6 space-y-4">
-            <input type="password" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value)} placeholder="••••" className="w-full text-center text-3xl tracking-widest rounded-xl border-2 py-3" autoFocus />
+            <input type="password" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value)} placeholder="â€¢â€¢â€¢â€¢" className="w-full text-center text-3xl tracking-widest rounded-xl border-2 py-3" autoFocus />
             {error && <p className="text-sm text-red-600 text-center font-semibold">{error}</p>}
             <button type="submit" className="w-full rounded-xl bg-[#2457FF] py-3 font-bold text-white">Unlock Dashboard</button>
           </form>
