@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { HafiLogo } from '@/components/hafi-logo';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -77,7 +78,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Sidebar - ikosowe: nta 'flex' iruhande ya 'hidden md:flex' */}
       <aside className="hidden w-64 border-r border-gray-200 bg-white md:flex md:flex-col">
         <div className="border-b border-gray-100 p-6">
-          <Link href="/" className="text-2xl font-black text-[#2457FF]">hafi<span className="text-[#FF6B00]">.</span> <span className="text-sm text-gray-500">Admin</span></Link>
+          <Link href="/" className="flex items-center gap-2"><HafiLogo size={30} /><span className="text-sm text-gray-500">Admin</span></Link>
         </div>
         <nav className="flex-1 space-y-2 p-4">
           {links.map((link) => (

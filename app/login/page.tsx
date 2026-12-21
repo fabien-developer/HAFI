@@ -1,9 +1,10 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { HafiLogo } from '@/components/hafi-logo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -114,7 +115,7 @@ export default function LoginPage() {
           </form>
         ) : (
           <div className="rounded-xl bg-green-50 p-6 border border-green-200 text-center">
-            <div className="text-4xl mb-2">📩</div>
+            <div className="text-4xl mb-2">??</div>
             <h3 className="text-lg font-bold text-green-800 mb-1">Check your email!</h3>
             <p className="text-sm text-green-700">
               Twohereje ubutumwa kuri <b>{email}</b>. Kanda kuri link iri muri iyo email kugira ngo winjire.
