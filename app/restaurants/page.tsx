@@ -1,4 +1,4 @@
-﻿import { cacheLife } from 'next/cache';
+import { cacheLife } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase-server';
 import Link from 'next/link';
 import { ListingCard } from '@/components/listing-card';
@@ -23,7 +23,7 @@ export default async function RestaurantsPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
       <div className="mb-8">
-        <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
+        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
         <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Restaurants in Musanze</h1>
         <p className="mt-1 text-gray-600">{data.length} restaurants</p>
       </div>

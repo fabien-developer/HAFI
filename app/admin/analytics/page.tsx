@@ -1,17 +1,12 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 export default function AdminAnalytics() {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
-    listings: 0,
-    approved: 0,
-    pending: 0,
-    views: 0,
-    bookings: 0,
-    users: 0,
-    providers: 0,
+    listings: 0, approved: 0, pending: 0, views: 0,
+    bookings: 0, users: 0, providers: 0, reviews: 0, favorites: 0,
   });
   const [topListings, setTopListings] = useState<any[]>([]);
 
@@ -21,6 +16,8 @@ export default function AdminAnalytics() {
       const { data: bookings } = await supabase.from('bookings').select('id');
       const { data: users } = await supabase.from('profiles').select('id');
       const { data: providers } = await supabase.from('providers').select('id');
+      const { data: reviews } = await supabase.from('reviews').select('id');
+      const { data: favorites } = await supabase.from('favorites').select('id');
 
       const allListings = listings || [];
       setStats({
@@ -31,6 +28,8 @@ export default function AdminAnalytics() {
         bookings: bookings?.length || 0,
         users: users?.length || 0,
         providers: providers?.length || 0,
+        reviews: reviews?.length || 0,
+        favorites: favorites?.length || 0,
       });
 
       const sorted = [...allListings].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 5);
@@ -46,7 +45,7 @@ export default function AdminAnalytics() {
       <h1 className="text-3xl font-black text-[#101B3F]">Analytics</h1>
       <p className="mt-2 text-gray-600 mb-8">Platform growth and activity overview.</p>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <Card title="Total Listings" value={stats.listings} />
         <Card title="Approved Listings" value={stats.approved} />
         <Card title="Pending Listings" value={stats.pending} />
@@ -54,6 +53,8 @@ export default function AdminAnalytics() {
         <Card title="Bookings" value={stats.bookings} />
         <Card title="Users" value={stats.users} />
         <Card title="Providers" value={stats.providers} />
+        <Card title="Reviews" value={stats.reviews} />
+        <Card title="Favorites" value={stats.favorites} />
       </div>
 
       <div className="mt-10 rounded-2xl border bg-white p-6">
