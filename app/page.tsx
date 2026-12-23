@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -52,7 +52,7 @@ export default function HomePage() {
             Find anything, <span className="text-[#2457FF]">anywhere</span> in Musanze.
           </h1>
           <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-            Housing, restaurants, and everyday possibilities � all in one trusted marketplace.
+            Housing, restaurants, and everyday possibilities — all in one trusted marketplace.
           </p>
           <div className="mt-10 max-w-3xl mx-auto"><SearchBar /></div>
           <div className="mt-5 flex justify-center"><TrendingSearches /></div>
@@ -67,7 +67,7 @@ export default function HomePage() {
               <h2 className="text-2xl md:text-3xl font-black text-[#101B3F]">Browse Categories</h2>
               <p className="text-sm text-gray-500 mt-1">What are you looking for today?</p>
             </div>
-            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">See all ?</Link>
+            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">See all →</Link>
           </div>
           <CategoryGrid />
         </div>
@@ -80,7 +80,7 @@ export default function HomePage() {
               <h2 className="text-2xl md:text-3xl font-black text-[#101B3F]">Featured on HAFI</h2>
               <p className="text-sm text-gray-500 mt-1">Top verified listings, hand-picked for you.</p>
             </div>
-            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">View all ?</Link>
+            <Link href="/housing" className="text-sm font-bold text-[#2457FF] hover:underline">View all →</Link>
           </div>
           {listings.length === 0 ? (
             <div className="rounded-2xl border-2 border-dashed p-12 text-center bg-white">
@@ -126,7 +126,7 @@ export default function HomePage() {
             <Link href="/terms" className="hover:text-[#2457FF]">Terms</Link>
             <Link href="/contact" className="hover:text-[#2457FF]">Contact</Link>
           </div>
-          <p className="text-sm text-gray-400">� 2026 HAFI. All rights reserved.</p>
+          <p className="text-sm text-gray-400">© 2026 HAFI. All rights reserved.</p>
         </div>
       </footer>
 
