@@ -3,6 +3,16 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ListingCard } from '@/components/listing-card';
 
+export const dynamic = 'force-static';
+
+export async function generateStaticParams() {
+  const sb = supabaseServer();
+  const { data } = await sb
+    .from('providers')
+    .select('id')
+    .eq('verification_status', 'approved');
+  return (data ?? []).map((p) => ({ id: p.id }));
+}
 
 export default async function ProviderStorefrontPage({
   params,
@@ -26,8 +36,7 @@ export default async function ProviderStorefrontPage({
     .select('id, slug, title, location, price, currency, rent_period, listing_type, cuisine_type, is_featured, listing_images(url, is_cover)')
     .eq('provider_id', id)
     .eq('status', 'approved')
-    .order('is_featured', { ascending: false })
-    .order('published_at', { ascending: false });
+    .order('is_featured', { ascending: false });
 
   const all = listings ?? [];
 
@@ -36,7 +45,7 @@ export default async function ProviderStorefrontPage({
       <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
 
       <div className="mt-4 rounded-2xl border bg-white p-6 flex flex-col md:flex-row gap-6 items-start">
-        <div className="h-20 w-20 rounded-2xl bg-linear-to-br from-[#2457FF] to-[#101B3F] flex items-center justify-center text-3xl font-black text-white">
+        <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[#2457FF] to-[#101B3F] flex items-center justify-center text-3xl font-black text-white">
           {provider.display_name?.charAt(0)?.toUpperCase()}
         </div>
         <div className="flex-1">
@@ -49,7 +58,6 @@ export default async function ProviderStorefrontPage({
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
             <span>📞 {provider.phone}</span>
             <span>📦 {all.length} listings</span>
-            <span>📅 Joined {new Date(provider.created_at).toLocaleDateString()}</span>
           </div>
         </div>
       </div>
