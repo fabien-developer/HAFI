@@ -53,7 +53,7 @@ export default function AdminProviders() {
               <div className="flex flex-wrap justify-between gap-4">
                 <div>
                   <h3 className="font-bold text-lg text-[#101B3F]">{p.display_name}</h3>
-                  <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} � {p.phone}</p>
+                  <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} · {p.phone}</p>
                   {p.bio && <p className="mt-2 text-sm text-gray-700">{p.bio}</p>}
                   <p className="text-xs text-gray-400 mt-2">Submitted: {new Date(p.created_at).toLocaleDateString()}</p>
                 </div>
@@ -61,9 +61,9 @@ export default function AdminProviders() {
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                {docs.id_document && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.id_document}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">?? ID Document</a>}
-                {docs.rdb_certificate && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.rdb_certificate}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">?? RDB Certificate</a>}
-                {docs.property_ownership && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.property_ownership}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">?? Property Ownership</a>}
+                {docs.id_document && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.id_document}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">📄 ID Document</a>}
+                {docs.rdb_certificate && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.rdb_certificate}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">📄 RDB Certificate</a>}
+                {docs.property_ownership && <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/provider-documents/${docs.property_ownership}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-bold text-[#101B3F] hover:bg-gray-200">📄 Property Ownership</a>}
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
