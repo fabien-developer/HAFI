@@ -1,15 +1,10 @@
-﻿'use client';
+'use client';
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
+import { checkRateLimit } from '@/lib/rate-limit';
 
-export function BookingForm({
-  listingId,
-  providerId,
-}: {
-  listingId: string;
-  providerId: string;
-}) {
+export function BookingForm({ listingId, providerId }: { listingId: string; providerId: string }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [fullName, setFullName] = useState('');
@@ -26,10 +21,15 @@ export function BookingForm({
     setLoading(true);
     setError('');
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      router.push('/login');
+    if (!user) { router.push('/login'); return; }
+
+    // Rate limit: max 3 bookings per 10 minutes
+    if (!checkRateLimit('booking_' + user.id, 3, 10 * 60 * 1000)) {
+      setError('Urimo kohereza bookings nyinshi. Tegereza iminota 10.');
+      setLoading(false);
       return;
     }
+
     const { error } = await supabase.from('bookings').insert({
       listing_id: listingId,
       buyer_id: user.id,
@@ -52,7 +52,7 @@ export function BookingForm({
         onClick={() => setOpen(true)}
         className="mt-2 w-full rounded-lg bg-[#FF6B00] py-2.5 text-center font-semibold text-white hover:bg-orange-600 transition"
       >
-        📅 Request Booking / Visit
+        ?? Request Booking / Visit
       </button>
 
       {open && (
@@ -60,12 +60,12 @@ export function BookingForm({
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-xl font-black text-[#101B3F]">Request Booking</h3>
-              <button onClick={() => { setOpen(false); setDone(false); setError(''); }} className="text-gray-400">✕</button>
+              <button onClick={() => { setOpen(false); setDone(false); setError(''); }} className="text-gray-400">?</button>
             </div>
 
             {done ? (
               <div className="py-6 text-center">
-                <div className="mb-3 text-4xl">✅</div>
+                <div className="mb-3 text-4xl">?</div>
                 <p className="font-bold text-green-700">Booking request sent!</p>
                 <p className="mt-1 text-sm text-gray-500">Provider azahita abireba mu cyumba cye.</p>
                 <button
@@ -77,48 +77,15 @@ export function BookingForm({
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-3">
-                <input
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
-                  placeholder="Full name"
-                  className="w-full rounded-lg border p-3 text-sm"
-                />
-                <input
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  placeholder="Phone number"
-                  className="w-full rounded-lg border p-3 text-sm"
-                />
+                <input value={fullName} onChange={(e) => setFullName(e.target.value)} required placeholder="Full name" className="w-full rounded-lg border p-3 text-sm" />
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="Phone number" className="w-full rounded-lg border p-3 text-sm" />
                 <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    className="w-full rounded-lg border p-3 text-sm"
-                  />
-                  <input
-                    type="number"
-                    min={1}
-                    value={guests}
-                    onChange={(e) => setGuests(Number(e.target.value))}
-                    className="w-full rounded-lg border p-3 text-sm"
-                    placeholder="Guests"
-                  />
+                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-lg border p-3 text-sm" />
+                  <input type="number" min={1} value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="w-full rounded-lg border p-3 text-sm" placeholder="Guests" />
                 </div>
-                <textarea
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={3}
-                  placeholder="Message (optional)"
-                  className="w-full rounded-lg border p-3 text-sm"
-                />
+                <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} placeholder="Message (optional)" className="w-full rounded-lg border p-3 text-sm" />
                 {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
-                <button
-                  disabled={loading}
-                  className="w-full rounded-lg bg-[#FF6B00] py-3 font-bold text-white disabled:opacity-50"
-                >
+                <button disabled={loading} className="w-full rounded-lg bg-[#FF6B00] py-3 font-bold text-white disabled:opacity-50">
                   {loading ? 'Sending...' : 'Send Booking Request'}
                 </button>
               </form>

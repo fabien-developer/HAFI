@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export default function FeedbackPage() {
   const router = useRouter();
@@ -22,12 +23,19 @@ export default function FeedbackPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!content.trim() || !user) return;
+
+    // Rate limit: max 5 feedbacks per 5 minutes
+    if (!checkRateLimit('feedback_' + user.id, 5, 5 * 60 * 1000)) {
+      setMessage({ type: 'error', text: 'Urimo kohereza cyane. Tegereza iminota 5.' });
+      return;
+    }
+
     setLoading(true);
     setMessage({ type: '', text: '' });
     const { error } = await supabase.from('feedbacks').insert({ user_id: user.id, type, content: content.trim() });
     if (error) setMessage({ type: 'error', text: error.message });
     else {
-      setMessage({ type: 'success', text: 'Murakoze! Ubutumwa bwawe bwageze kuri Admin.' });
+      setMessage({ type: 'success', text: 'Murakoze! Ubutumwa bwageze kuri Admin.' });
       setContent('');
     }
     setLoading(false);
