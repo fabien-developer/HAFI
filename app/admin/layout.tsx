@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
-import { HafiLogo } from '@/components/hafi-logo';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,12 +13,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [error, setError] = useState('');
 
   const SECRET_PIN = '2026';
-  const ADMIN_EMAIL = 'irasoftfabien@gmail.com';
 
   useEffect(() => {
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user || user.email !== ADMIN_EMAIL) { router.replace('/'); return; }
+      if (!user) { router.replace('/'); return; }
+
+      // Reba muri database niba ari admin (is_admin RPC)
+      const { data: adminFlag, error: rpcError } = await supabase.rpc('is_admin');
+      if (rpcError || !adminFlag) {
+        router.replace('/');
+        return;
+      }
+
       setIsAdmin(true);
       if (sessionStorage.getItem('admin_unlocked') === 'true') setIsUnlocked(true);
     })();
@@ -75,10 +81,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="flex min-h-screen bg-[#F3F6FF]">
-      {/* Sidebar - ikosowe: nta 'flex' iruhande ya 'hidden md:flex' */}
       <aside className="hidden w-64 border-r border-gray-200 bg-white md:flex md:flex-col">
         <div className="border-b border-gray-100 p-6">
-          <Link href="/" className="flex items-center gap-2"><HafiLogo size={30} /><span className="text-sm text-gray-500">Admin</span></Link>
+          <Link href="/" className="text-2xl font-black text-[#2457FF]">hafi<span className="text-[#FF6B00]">.</span> <span className="text-sm text-gray-500">Admin</span></Link>
         </div>
         <nav className="flex-1 space-y-2 p-4">
           {links.map((link) => (
