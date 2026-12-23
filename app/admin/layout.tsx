@@ -8,59 +8,99 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
-  const [pin, setPin] = useState('');
+  const [isVerified, setIsVerified] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
-
-  const SECRET_PIN = '2026';
+  const [sending, setSending] = useState(false);
+  const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.replace('/'); return; }
 
-      // Reba muri database niba ari admin (is_admin RPC)
       const { data: adminFlag, error: rpcError } = await supabase.rpc('is_admin');
-      if (rpcError || !adminFlag) {
-        router.replace('/');
-        return;
-      }
+      if (rpcError || !adminFlag) { router.replace('/'); return; }
 
+      setUserEmail(user.email || '');
       setIsAdmin(true);
-      if (sessionStorage.getItem('admin_unlocked') === 'true') setIsUnlocked(true);
+      if (sessionStorage.getItem('admin_verified') === 'true') setIsVerified(true);
     })();
   }, [router]);
 
-  function handleUnlock(e: React.FormEvent) {
+  async function sendOtp() {
+    setSending(true);
+    setError('');
+    const { error } = await supabase.auth.signInWithOtp({
+      email: userEmail,
+      options: { shouldCreateUser: false },
+    });
+    setSending(false);
+    if (error) setError(error.message);
+    else setOtpSent(true);
+  }
+
+  async function verifyOtp(e: React.FormEvent) {
     e.preventDefault();
-    if (pin === SECRET_PIN) {
-      sessionStorage.setItem('admin_unlocked', 'true');
-      setIsUnlocked(true);
-      setError('');
-    } else {
-      setError('PIN itari yo.');
-      setPin('');
+    setSending(true);
+    setError('');
+
+    const { error } = await supabase.auth.verifyOtp({
+      email: userEmail,
+      token: otp,
+      type: 'email',
+    });
+
+    setSending(false);
+    if (error) setError(error.message);
+    else {
+      sessionStorage.setItem('admin_verified', 'true');
+      setIsVerified(true);
     }
   }
 
   async function handleLogout() {
-    sessionStorage.removeItem('admin_unlocked');
+    sessionStorage.removeItem('admin_verified');
     await supabase.auth.signOut();
     router.push('/');
   }
 
   if (isAdmin === null) return <div className="p-10 text-center font-bold">Checking Admin Access...</div>;
 
-  if (!isUnlocked) {
+  if (!isVerified) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#101B3F]">
         <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
-          <h1 className="text-2xl font-black text-center text-[#101B3F]">Admin Security</h1>
-          <form onSubmit={handleUnlock} className="mt-6 space-y-4">
-            <input type="password" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value)} placeholder="••••" className="w-full text-center text-3xl tracking-widest rounded-xl border-2 py-3" autoFocus />
-            {error && <p className="text-sm text-red-600 text-center font-semibold">{error}</p>}
-            <button type="submit" className="w-full rounded-xl bg-[#2457FF] py-3 font-bold text-white">Unlock Dashboard</button>
-          </form>
+          <h1 className="text-2xl font-black text-center text-[#101B3F]">Admin 2FA</h1>
+          <p className="text-sm text-gray-500 text-center mt-2 mb-6">Verify your email to access the dashboard.</p>
+
+          {!otpSent ? (
+            <button
+              onClick={sendOtp}
+              disabled={sending}
+              className="w-full rounded-xl bg-[#2457FF] py-3 font-bold text-white disabled:opacity-50"
+            >
+              {sending ? 'Sending...' : 'Send OTP to Email'}
+            </button>
+          ) : (
+            <form onSubmit={verifyOtp} className="space-y-4">
+              <p className="text-xs text-gray-500 text-center">Code yoherejwe kuri <b>{userEmail}</b></p>
+              <input
+                type="text"
+                maxLength={6}
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                placeholder="000000"
+                className="w-full text-center text-3xl tracking-widest rounded-xl border-2 py-3"
+                autoFocus
+              />
+              {error && <p className="text-sm text-red-600 text-center font-semibold">{error}</p>}
+              <button type="submit" disabled={sending || otp.length < 6} className="w-full rounded-xl bg-[#2457FF] py-3 font-bold text-white disabled:opacity-50">
+                {sending ? 'Verifying...' : 'Verify & Unlock'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     );
