@@ -38,7 +38,7 @@ export function ListingCard({ listing, index = 0 }: { listing: Listing; index?: 
 
         {listing.is_featured && (
           <span className="absolute left-3 top-3 rounded-full bg-yellow-400 px-2 py-0.5 text-xs font-bold text-[#101B3F]">
-            ⭐ Featured
+            <Icon name="star" className="inline h-4 w-4" /> Featured
           </span>
         )}
         {listing.listing_type === 'housing' && (
@@ -69,3 +69,4 @@ export function ListingCard({ listing, index = 0 }: { listing: Listing; index?: 
     </Link>
   );
 }
+

@@ -60,7 +60,7 @@ export default function AdminListings() {
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="font-bold text-[#101B3F]">
-                      {l.title} {l.is_featured && <span className="ml-2 rounded bg-yellow-100 px-2 py-0.5 text-xs font-bold text-yellow-800">⭐ Featured</span>}
+                      {l.title} {l.is_featured && <span className="ml-2 rounded bg-yellow-100 px-2 py-0.5 text-xs font-bold text-yellow-800"><Icon name="star" className="inline h-4 w-4" /> Featured</span>}
                     </h3>
                     <p className="text-sm text-gray-500">{l.listing_type} · {l.location} · {Number(l.price).toLocaleString()} {l.currency}</p>
                   </div>
@@ -81,3 +81,4 @@ export default function AdminListings() {
     </div>
   );
 }
+

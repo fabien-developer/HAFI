@@ -43,7 +43,8 @@ export function FavoriteButton({ listingId }: { listingId: string }) {
         saved ? 'border-red-200 bg-red-50 text-red-600' : 'border-gray-200 bg-white text-gray-600 hover:border-red-300'
       }`}
     >
-      {saved ? '❤️ Saved' : '🤍 Save Listing'}
+      {saved ? '<Icon name="heart" className="inline h-4 w-4" /> Saved' : '🤍 Save Listing'}
     </button>
   );
 }
+
