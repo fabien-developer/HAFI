@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -32,7 +33,7 @@ export default function HousingPage() {
         ctaHref="/housing"
       />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
+        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         <div className="mt-4 max-w-3xl"><SearchBar /></div>
         <p className="mt-4 text-gray-600">{data.length} listings</p>
         {data.length === 0 ? (
@@ -46,3 +47,4 @@ export default function HousingPage() {
     </main>
   );
 }
+

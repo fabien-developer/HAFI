@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -27,7 +28,7 @@ export default function ProviderDashboard() {
         imageUrl="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-5xl px-4 py-8">
-        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? Back to Me</Link>
+        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         <div className="mt-6 grid md:grid-cols-3 gap-4">
           <Stat title="My Listings" value={stats.listings} />
           <Stat title="Bookings" value={stats.bookings} />
@@ -47,3 +48,4 @@ export default function ProviderDashboard() {
 function Stat({ title, value }: { title: string; value: number }) {
   return <div className="bg-white p-6 rounded-2xl border"><p className="text-sm text-gray-500">{title}</p><p className="text-3xl font-black text-[#2457FF]">{value}</p></div>;
 }
+

@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default function FavoritesPage() {
         imageUrl="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-4xl px-4 py-8">
-        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? Back to Me</Link>
+        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         {items.length === 0 ? (
           <div className="mt-8 rounded-2xl border-2 border-dashed p-12 text-center bg-white">
             <p className="text-gray-500">Nta listing warabitse. Kanda "?? Save Listing" kuri listing ukunda.</p>
@@ -62,3 +63,4 @@ export default function FavoritesPage() {
     </main>
   );
 }
+

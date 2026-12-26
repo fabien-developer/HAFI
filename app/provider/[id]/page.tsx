@@ -1,3 +1,4 @@
+﻿import { BackButton } from '@/components/back-button';
 import { supabaseServer } from '@/lib/supabase-server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -28,7 +29,7 @@ export default async function ProviderStorefrontPage({
       <main className="mx-auto max-w-6xl px-4 py-10 text-center">
         <h1 className="text-2xl font-black text-[#101B3F]">Provider Storefront</h1>
         <p className="mt-2 text-gray-600">Nta providers bari mu database ubu.</p>
-        <Link href="/" className="mt-4 inline-block rounded-lg bg-[#2457FF] px-6 py-2 font-bold text-white">Back to HAFI</Link>
+        <Link href="/" className="mt-4 inline-block rounded-lg bg-[#2457FF] px-6 py-2 font-bold text-white"><BackButton /></Link>
       </main>
     );
   }
@@ -54,7 +55,7 @@ export default async function ProviderStorefrontPage({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
+      <Link href="/" className="text-sm font-semibold text-[#2457FF]">â† <BackButton /></Link>
 
       <div className="mt-4 rounded-2xl border bg-white p-6 flex flex-col md:flex-row gap-6 items-start">
         <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[#2457FF] to-[#101B3F] flex items-center justify-center text-3xl font-black text-white">
@@ -63,13 +64,13 @@ export default async function ProviderStorefrontPage({
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-3xl font-black text-[#101B3F]">{provider.display_name}</h1>
-            <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">✅ Verified Provider</span>
+            <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">âœ… Verified Provider</span>
           </div>
           <p className="mt-1 text-sm text-gray-500">{provider.provider_type.replace('_', ' ')}</p>
           {provider.bio && <p className="mt-3 text-gray-700">{provider.bio}</p>}
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
-            <span>📞 {provider.phone}</span>
-            <span>📦 {all.length} listings</span>
+            <span>ðŸ“ž {provider.phone}</span>
+            <span>ðŸ“¦ {all.length} listings</span>
           </div>
         </div>
       </div>

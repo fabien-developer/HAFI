@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -19,7 +20,7 @@ export default function BuyerDashboard() {
             <h1 className="text-3xl font-black text-[#101B3F]">Welcome back!</h1>
             <p className="text-gray-600">{user?.email}</p>
           </div>
-          <Link href="/" className="text-sm font-semibold text-[#2457FF] hover:underline">← Back to HAFI</Link>
+          <Link href="/" className="text-sm font-semibold text-[#2457FF] hover:underline">â† <BackButton /></Link>
         </header>
 
         {/* Hano twahinduye grid ikaba 3 kugira ngo ibice bishyire kumurongo umwe */}

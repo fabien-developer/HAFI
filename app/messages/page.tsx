@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -71,7 +72,7 @@ function MessagesContent() {
         imageUrl="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-6xl px-4 py-6">
-        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? Back to Me</Link>
+        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         <div className="mt-4 flex rounded-2xl bg-white shadow-sm border overflow-hidden h-[60vh]">
           <aside className="w-1/3 border-r bg-gray-50 overflow-y-auto">
             <div className="p-4 border-b font-bold">Conversations ({conversations.length})</div>
@@ -114,3 +115,4 @@ function MessagesContent() {
 export default function MessagesPage() {
   return <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><MessagesContent /></Suspense>;
 }
+

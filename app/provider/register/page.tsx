@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -88,7 +89,7 @@ export default function ProviderRegisterPage() {
   return (
     <main className="min-h-screen bg-[#F3F6FF] py-12 px-4">
       <div className="mx-auto max-w-2xl">
-        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
+        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Become a Provider</h1>
         <p className="mt-2 text-gray-600">Register your business. Admin will review your documents.</p>
 
@@ -162,3 +163,4 @@ function FileInput({ label, onChange }: { label: string; onChange: (f: File | nu
     </label>
   );
 }
+

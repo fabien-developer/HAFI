@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+﻿import { BackButton } from '@/components/back-button';
+import Link from 'next/link';
 
 export default function NotFound() {
   return (
@@ -7,8 +8,9 @@ export default function NotFound() {
       <h2 className="mt-4 text-2xl font-bold text-[#101B3F]">Page not found</h2>
       <p className="mt-2 text-gray-600">Iyi page ntibaho cyangwa yimuwe.</p>
       <Link href="/" className="mt-6 rounded-lg bg-[#2457FF] px-6 py-3 font-bold text-white hover:bg-blue-700">
-        Back to HAFI
+        <BackButton />
       </Link>
     </main>
   );
 }
+

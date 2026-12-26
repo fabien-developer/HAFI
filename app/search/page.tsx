@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { BackButton } from '@/components/back-button';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -44,7 +45,7 @@ export default function SearchPage() {
         imageUrl="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
+        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? <BackButton /></Link>
         {data.length === 0 ? (
           <p className="mt-8 rounded-xl border-2 border-dashed p-10 text-center text-gray-500">Nta kintu kibonetse.</p>
         ) : (
@@ -56,3 +57,4 @@ export default function SearchPage() {
     </main>
   );
 }
+
