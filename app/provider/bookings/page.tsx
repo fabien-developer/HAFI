@@ -34,7 +34,7 @@ export default function ProviderBookings() {
         imageUrl="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-4xl px-4 py-8">
-        <Link href="/provider/dashboard" className="text-sm font-semibold text-[#2457FF]">? Back to Provider</Link>
+        <Link href="/provider/dashboard" className="text-sm font-semibold text-[#2457FF]">← Back to Provider</Link>
         {message && <div className="mt-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-700">{message}</div>}
         {bookings.length === 0 ? (
           <p className="mt-8 rounded-xl border-2 border-dashed p-10 text-center text-gray-500">Nta booking request ufite ubu.</p>
@@ -45,9 +45,9 @@ export default function ProviderBookings() {
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
                     <p className="font-bold text-[#101B3F]">{b.full_name}</p>
-                    <p className="text-sm text-gray-500">?? {b.phone}</p>
-                    <p className="mt-1 text-sm text-gray-600">Listing: <strong>{b.listings?.title || '�'}</strong></p>
-                    <p className="text-sm text-gray-600">Date: {b.preferred_date || 'Not specified'} � Guests: {b.guests}</p>
+                    <p className="text-sm text-gray-500">📞 {b.phone}</p>
+                    <p className="mt-1 text-sm text-gray-600">Listing: <strong>{b.listings?.title || '—'}</strong></p>
+                    <p className="text-sm text-gray-600">Date: {b.preferred_date || 'Not specified'} · Guests: {b.guests}</p>
                     {b.message && <p className="mt-2 rounded-lg bg-gray-50 p-3 text-sm">{b.message}</p>}
                   </div>
                   <span className="h-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-[#2457FF]">{b.status}</span>
