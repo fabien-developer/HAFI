@@ -1,5 +1,5 @@
-﻿import Link from 'next/link';
-'use client';
+﻿'use client';
+import Link from 'next/link';
 import { Icon } from '@/components/icon';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -103,7 +103,8 @@ export default function AdminListings() {
                   <button onClick={() => toggleFeatured(l.id, !!l.is_featured)} disabled={saving === l.id} className="rounded-lg bg-yellow-500 px-3 py-1.5 text-xs font-bold text-white">
                     {l.is_featured ? 'Unfeature' : 'Feature'}
                   </button>
-                  <Link href={`/admin/edit-listing/${l.id}`} className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white">Edit</Link>`n                  <button onClick={() => deleteListing(l.id)} disabled={saving === l.id} className="rounded-lg bg-gray-700 px-3 py-1.5 text-xs font-bold text-white">Delete</button>
+                  <Link href={`/admin/edit-listing/${l.id}`} className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white">Edit</Link>
+                  <button onClick={() => deleteListing(l.id)} disabled={saving === l.id} className="rounded-lg bg-gray-700 px-3 py-1.5 text-xs font-bold text-white">Delete</button>
                 </div>
               </div>
             </div>
@@ -113,4 +114,3 @@ export default function AdminListings() {
     </div>
   );
 }
-
