@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+﻿import { Icon } from '@/components/icon';
+import Link from 'next/link';
 
 export const metadata = { title: 'Contact HAFI' };
 
