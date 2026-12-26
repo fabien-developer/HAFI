@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { PageBanner } from '@/components/page-banner';
 import { ListingCard } from '@/components/listing-card';
 import { SearchBar } from '@/components/search-bar';
 
@@ -22,18 +23,26 @@ export default function HousingPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10">
-      <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
-      <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Housing in Musanze</h1>
-      <p className="mt-1 text-gray-600">{data.length} listings</p>
-      <div className="mb-8 max-w-3xl"><SearchBar /></div>
-      {data.length === 0 ? (
-        <p className="rounded-xl border-2 border-dashed p-10 text-center text-gray-500">Nta nzu yagaragara ubu.</p>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((l: any, i: number) => <ListingCard key={l.id} listing={l} index={i} />)}
-        </div>
-      )}
+    <main className="bg-[#F3F6FF] min-h-screen pb-24">
+      <PageBanner
+        title="Housing in Musanze"
+        subtitle="Find rooms, apartments, and houses for rent around you."
+        imageUrl="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80"
+        ctaText="Browse All"
+        ctaHref="/housing"
+      />
+      <div className="mx-auto max-w-7xl px-4 py-8">
+        <Link href="/" className="text-sm font-semibold text-[#2457FF]">? Back to HAFI</Link>
+        <div className="mt-4 max-w-3xl"><SearchBar /></div>
+        <p className="mt-4 text-gray-600">{data.length} listings</p>
+        {data.length === 0 ? (
+          <p className="mt-8 rounded-xl border-2 border-dashed p-10 text-center text-gray-500">Nta nzu yagaragara ubu.</p>
+        ) : (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {data.map((l: any, i: number) => <ListingCard key={l.id} listing={l} index={i} />)}
+          </div>
+        )}
+      </div>
     </main>
   );
 }
