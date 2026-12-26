@@ -1,4 +1,4 @@
-'use client';
+ï»¿'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -23,6 +23,7 @@ export default function AdminOverview() {
     setPendingListingsList(listings?.filter(l => l.status === 'pending' || l.status === 'under_review') || []);
     setLoading(false);
   }
+
   useEffect(() => { loadData(); }, []);
 
   async function updateProviderStatus(id: string, status: string) {
@@ -30,6 +31,7 @@ export default function AdminOverview() {
     await supabase.from('providers').update({ verification_status: status, updated_at: new Date().toISOString() }).eq('id', id);
     await loadData(); setSaving(null);
   }
+
   async function updateListingStatus(id: string, status: string) {
     setSaving(id);
     await supabase.from('listings').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
@@ -57,7 +59,7 @@ export default function AdminOverview() {
             <div className="space-y-4">{pendingProvidersList.map((p) => (
               <div key={p.id} className="rounded-xl border border-gray-200 p-4">
                 <h3 className="font-bold text-[#101B3F]">{p.display_name}</h3>
-                <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} · {p.phone}</p>
+                <p className="text-sm text-gray-500">{p.provider_type.replace('_', ' ')} Â· {p.phone}</p>
                 <div className="mt-3 flex gap-2">
                   <button onClick={() => updateProviderStatus(p.id, 'approved')} disabled={saving === p.id} className="rounded-lg bg-green-600 px-4 py-1.5 text-xs font-bold text-white disabled:opacity-50">Approve</button>
                   <button onClick={() => updateProviderStatus(p.id, 'rejected')} disabled={saving === p.id} className="rounded-lg bg-red-600 px-4 py-1.5 text-xs font-bold text-white disabled:opacity-50">Reject</button>
@@ -79,7 +81,7 @@ export default function AdminOverview() {
                   <div className="h-16 w-16 bg-gray-100 rounded-lg overflow-hidden shrink-0">{cover ? <img src={cover.url} alt="" className="h-full w-full object-cover" /> : null}</div>
                   <div className="flex-1">
                     <h3 className="font-bold text-[#101B3F] line-clamp-1">{l.title}</h3>
-                    <p className="text-sm text-gray-500">{l.location} · {Number(l.price).toLocaleString()} {l.currency}</p>
+                    <p className="text-sm text-gray-500">{l.location} Â· {Number(l.price).toLocaleString()} {l.currency}</p>
                     <div className="mt-2 flex gap-2">
                       <button onClick={() => updateListingStatus(l.id, 'approved')} disabled={saving === l.id} className="rounded-lg bg-green-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">Approve</button>
                       <button onClick={() => updateListingStatus(l.id, 'rejected')} disabled={saving === l.id} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">Reject</button>
