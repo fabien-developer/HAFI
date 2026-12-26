@@ -22,7 +22,9 @@ export default function SearchPage() {
         .select('id, slug, title, location, price, currency, rent_period, listing_type, cuisine_type, is_featured, listing_images(url, is_cover)')
         .eq('status', 'approved');
 
-      if (type) query = query.eq('listing_type', type);
+      if (type && (type === 'housing' || type === 'restaurant')) {
+        query = query.eq('listing_type', type);
+      }
       if (location) query = query.ilike('location', `%${location}%`);
       if (q) query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%,description.ilike.%${q}%`);
       if (minPrice) query = query.gte('price', Number(minPrice));
