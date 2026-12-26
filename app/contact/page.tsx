@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+﻿import { BackButton } from '@/components/back-button';
+import Link from 'next/link';
 import { Icon } from '@/components/icon';
 
 export const metadata = { title: 'Contact HAFI' };
@@ -6,7 +7,7 @@ export const metadata = { title: 'Contact HAFI' };
 export default function ContactPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
+      <BackButton />
       <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Contact HAFI</h1>
       <p className="mt-2 text-gray-600">Ufite ikibazo, igitekerezo, cyangwa ikirego? Twandikire.</p>
 

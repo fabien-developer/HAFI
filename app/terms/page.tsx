@@ -1,11 +1,12 @@
-﻿import Link from 'next/link';
+﻿import { BackButton } from '@/components/back-button';
+import Link from 'next/link';
 
 export const metadata = { title: 'Terms of Service - HAFI' };
 
 export default function TermsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <Link href="/" className="text-sm font-semibold text-[#2457FF]">← Back to HAFI</Link>
+      <BackButton />
       <h1 className="mt-2 text-3xl font-black text-[#101B3F]">Terms of Service</h1>
       <div className="mt-6 space-y-4 text-sm leading-7 text-gray-700">
         <p>Ukoresheje HAFI, wemera aya mabwiriza. Soma neza mbere yo kwiyandikisha cyangwa gushyira ibicuruzwa.</p>
@@ -24,3 +25,4 @@ export default function TermsPage() {
     </main>
   );
 }
+
