@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -31,7 +31,7 @@ export default function MyListingsPage() {
         imageUrl="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-4xl px-4 py-8">
-        <Link href="/provider/dashboard" className="text-sm font-semibold text-[#2457FF]">? Back to Provider</Link>
+        <Link href="/provider/dashboard" className="text-sm font-semibold text-[#2457FF]">← Back to Provider</Link>
         <div className="mt-4 flex justify-end">
           <Link href="/provider/listings/new" className="rounded-lg bg-[#FF6B00] px-5 py-2 text-sm font-bold text-white">+ New Listing</Link>
         </div>
@@ -43,7 +43,7 @@ export default function MyListingsPage() {
               <div key={l.id} className="rounded-2xl border bg-white p-5 flex justify-between">
                 <div>
                   <h3 className="font-bold text-[#101B3F]">{l.title}</h3>
-                  <p className="text-sm text-gray-500">{l.listing_type} � {Number(l.price).toLocaleString()} {l.currency}</p>
+                  <p className="text-sm text-gray-500">{l.listing_type} · {Number(l.price).toLocaleString()} {l.currency}</p>
                 </div>
                 <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold h-fit">{l.status.replaceAll('_', ' ')}</span>
               </div>

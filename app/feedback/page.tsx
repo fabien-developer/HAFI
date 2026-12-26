@@ -34,18 +34,18 @@ export default function FeedbackPage() {
     <main className="min-h-screen bg-[#F3F6FF] pb-24">
       <PageBanner
         title="Share your feedback"
-        subtitle="Comments, ideas, or appreciation � we read every message."
+        subtitle="Comments, ideas, or appreciation — we read every message."
         imageUrl="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80"
       />
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">? Back to Me</Link>
+        <Link href="/me" className="text-sm font-semibold text-[#2457FF]">← Back to Me</Link>
         {message.text && <div className={`mt-4 rounded-xl p-4 text-sm font-medium ${message.type === 'error' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>{message.text}</div>}
         <div className="mt-6 rounded-2xl bg-white p-8 shadow-sm border">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-3 gap-3">
-              <button type="button" onClick={() => setType('comment')} className={`rounded-xl border-2 p-4 text-center ${type === 'comment' ? 'border-[#2457FF] bg-blue-50 text-[#2457FF]' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">??</span><span className="text-sm font-semibold">Comment</span></button>
-              <button type="button" onClick={() => setType('idea')} className={`rounded-xl border-2 p-4 text-center ${type === 'idea' ? 'border-[#FF6B00] bg-orange-50 text-[#FF6B00]' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">??</span><span className="text-sm font-semibold">Idea</span></button>
-              <button type="button" onClick={() => setType('appreciation')} className={`rounded-xl border-2 p-4 text-center ${type === 'appreciation' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">??</span><span className="text-sm font-semibold">Appreciate</span></button>
+              <button type="button" onClick={() => setType('comment')} className={`rounded-xl border-2 p-4 text-center ${type === 'comment' ? 'border-[#2457FF] bg-blue-50 text-[#2457FF]' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">💬</span><span className="text-sm font-semibold">Comment</span></button>
+              <button type="button" onClick={() => setType('idea')} className={`rounded-xl border-2 p-4 text-center ${type === 'idea' ? 'border-[#FF6B00] bg-orange-50 text-[#FF6B00]' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">💡</span><span className="text-sm font-semibold">Idea</span></button>
+              <button type="button" onClick={() => setType('appreciation')} className={`rounded-xl border-2 p-4 text-center ${type === 'appreciation' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-500'}`}><span className="block text-2xl mb-1">🙌</span><span className="text-sm font-semibold">Appreciate</span></button>
             </div>
             <textarea value={content} onChange={(e) => setContent(e.target.value)} required rows={5} placeholder="Andika ubutumwa bwawe..." className="w-full rounded-xl border border-gray-300 p-4 text-sm" />
             <button type="submit" disabled={loading || !content.trim()} className="w-full rounded-xl bg-[#2457FF] py-4 font-bold text-white disabled:opacity-50">{loading ? 'Sending...' : 'Send to HAFI Team'}</button>
