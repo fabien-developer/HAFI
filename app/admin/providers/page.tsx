@@ -1,4 +1,5 @@
-﻿'use client';
+﻿import Link from 'next/link';
+'use client';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
@@ -83,7 +84,7 @@ export default function AdminProviders() {
               <button onClick={() => updateStatus(p.id, 'approved')} disabled={saving === p.id} className="rounded-lg bg-green-600 px-4 py-2 text-xs font-bold text-white">Approve</button>
               <button onClick={() => updateStatus(p.id, 'rejected')} disabled={saving === p.id} className="rounded-lg bg-red-600 px-4 py-2 text-xs font-bold text-white">Reject</button>
               <button onClick={() => updateStatus(p.id, 'under_review')} disabled={saving === p.id} className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white">Under Review</button>
-              <button onClick={() => deleteProvider(p.id)} disabled={saving === p.id} className="rounded-lg bg-gray-700 px-4 py-2 text-xs font-bold text-white">Delete</button>
+              <Link href={`/admin/edit-provider/${p.id}`} className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white">Edit</Link>`n              <button onClick={() => deleteProvider(p.id)} disabled={saving === p.id} className="rounded-lg bg-gray-700 px-4 py-2 text-xs font-bold text-white">Delete</button>
             </div>
           </div>
         ))}
@@ -91,3 +92,4 @@ export default function AdminProviders() {
     </div>
   );
 }
+
