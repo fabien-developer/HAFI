@@ -1,5 +1,6 @@
 ﻿'use client';
 import Link from 'next/link';
+import { HafiAds } from '@/components/hafi-ads';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { SearchBar } from '@/components/search-bar';
@@ -27,6 +28,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-white">
+      <HafiAds />
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-3xl font-black text-[#2457FF]">hafi<span className="text-[#FF6B00]">.</span></Link>

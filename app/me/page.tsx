@@ -1,6 +1,7 @@
 ﻿'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { HafiAds } from '@/components/hafi-ads';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { PageBanner } from '@/components/page-banner';
@@ -34,6 +35,7 @@ export default function MePage() {
 
   return (
     <main className="min-h-screen bg-[#F3F6FF] pb-24">
+      <HafiAds variant='card' />
       <PageBanner title="My Account" subtitle="Manage your profile, listings, and settings." imageUrl="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80" />
       <div className="mx-auto max-w-lg px-4 pt-8">
         <div className="rounded-2xl bg-white p-6 text-center shadow-sm border">
@@ -71,3 +73,4 @@ function MeLink({ href, icon, label }: { href: string; icon: string; label: stri
     </Link>
   );
 }
+

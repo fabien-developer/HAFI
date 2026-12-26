@@ -2,6 +2,7 @@
 import { BackButton } from '@/components/back-button';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { HafiAds } from '@/components/hafi-ads';
 import { supabase } from '@/lib/supabase';
 import { PageBanner } from '@/components/page-banner';
 import { ListingCard } from '@/components/listing-card';
@@ -25,6 +26,7 @@ export default function HousingPage() {
 
   return (
     <main className="bg-[#F3F6FF] min-h-screen pb-24">
+      <HafiAds />
       <PageBanner
         title="Housing in Musanze"
         subtitle="Find rooms, apartments, and houses for rent around you."
@@ -47,4 +49,5 @@ export default function HousingPage() {
     </main>
   );
 }
+
 
